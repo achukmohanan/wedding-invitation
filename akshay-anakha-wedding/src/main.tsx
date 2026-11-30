@@ -38,7 +38,7 @@ function Countdown() {
     <Ornament/><p className="eyebrow">Save the date</p>
     <h2 id="countdown-title">Counting down to <em>forever</em></h2>
     {seconds > 0 ? <div className="clock" role="timer" aria-label="Time until the ceremony">{values.map((value, index) => <div key={index}><strong>{String(value).padStart(2, '0')}</strong><span>{['Days', 'Hours', 'Minutes', 'Seconds'][index]}</span></div>)}</div> : <p>With love, Akshay &amp; Anakha</p>}
-    <button className="button outline" onClick={calendar}><CalendarDays size={17}/> Add to calendar</button>
+    {/* <button className="button outline" onClick={calendar}><CalendarDays size={17}/> Add to calendar</button> */}
   </section>
 }
 
@@ -107,7 +107,7 @@ function App() {
         <div className="announcement-copy reveal">
           <Ornament/><p className="eyebrow">Together with our families</p>
           <h2>Two hearts,<br/><em>one beginning.</em></h2>
-          <p>Sri. Lovejoy P.R. and Smt. Ganga Lovejoy cordially invite you and your family to the wedding ceremony of their son, Akshay, and Anakha, daughter of Sri. C. P. Suresh and Smt. Sudha Suresh.</p>
+          <p>We, Sri. Lovejoy P.R. and Smt. Ganga Lovejoy, cordially invite you and your family to grace the wedding ceremony of our beloved son, Akshay, with Anakha, daughter of Sri. C. P. Suresh and Smt. Sudha Suresh.</p>
         </div>
         <div className="announcement-art reveal">{photos[0] ? photo(photos[0], 'Akshay and Anakha together') : <div className="seal"><Ornament/><span>A <em>&amp;</em> A</span><small>6 December 2026</small><Ornament/></div>}</div>
       </section>

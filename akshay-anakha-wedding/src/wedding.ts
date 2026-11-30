@@ -15,20 +15,20 @@ export const maps = (event: typeof events[number]) =>
   'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(event.destination)
 export const media = Object.keys(import.meta.glob('/public/media/*')).map(path => path.replace('/public', ''))
 export const findMedia = (name: string) => media.find(path => path.split('/').pop()?.split('.').slice(0,-1).join('.') === name)
-export function calendar() {
-  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')
-  const contents = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Akshay and Anakha//Wedding//EN', ...events.flatMap((event, index) => [
-    'BEGIN:VEVENT', 'UID:akshay-anakha-2026-' + index + '@wedding', 'DTSTAMP:' + stamp,
-    'DTSTART:' + event.start, 'DTEND:' + event.end,
-    'SUMMARY:Akshay & Anakha — ' + event.title, 'LOCATION:' + event.venue + '\\, ' + event.area.replaceAll(',', '\\,'),
-    'END:VEVENT',
-  ]), 'END:VCALENDAR', ''].join('\r\n')
-  const url = URL.createObjectURL(new Blob([contents], {type:'text/calendar;charset=utf-8'}))
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'akshay-and-anakha.ics'
-  document.body.append(link)
-  link.click()
-  link.remove()
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
+// export function calendar() {
+//   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')
+//   const contents = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Akshay and Anakha//Wedding//EN', ...events.flatMap((event, index) => [
+//     'BEGIN:VEVENT', 'UID:akshay-anakha-2026-' + index + '@wedding', 'DTSTAMP:' + stamp,
+//     'DTSTART:' + event.start, 'DTEND:' + event.end,
+//     'SUMMARY:Akshay & Anakha — ' + event.title, 'LOCATION:' + event.venue + '\\, ' + event.area.replaceAll(',', '\\,'),
+//     'END:VEVENT',
+//   ]), 'END:VCALENDAR', ''].join('\r\n')
+//   const url = URL.createObjectURL(new Blob([contents], {type:'text/calendar;charset=utf-8'}))
+//   const link = document.createElement('a')
+//   link.href = url
+//   link.download = 'akshay-and-anakha.ics'
+//   document.body.append(link)
+//   link.click()
+//   link.remove()
+//   window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+// }
